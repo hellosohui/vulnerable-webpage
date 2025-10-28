@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}홈 - Flask Board{% endblock %}
+{% block content %}
+  <form action="{{ url_for('board.search') }}" method="post" class="card" style="margin-bottom:16px;">
+    {{ search_form.csrf_token }}
+    {{ search_form.q(label="검색어") }}
+    {{ search_form.submit() }}
+  </form>
+
+  <div class="row">
+    <div class="card" style="flex:1;">
+      <h3>공지사항</h3>
+      <ul>
+        {% for p in notices %}
+          <li><a href="{{ url_for('board.detail', post_id=p.id) }}">{{ p.title }}</a></li>
+        {% else %}
+          <li>공지 없음</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card" style="flex:1;">
+      <h3>최근 자유게시판</h3>
+      <ul>
+        {% for p in recent %}
+          <li><a href="{{ url_for('board.detail', post_id=p.id) }}">{{ p.title }}</a></li>
+        {% else %}
+          <li>게시글 없음</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}검색{% endblock %}
+
+{% block content %}
+<h2>검색</h2>
+
+<form method="post" class="card" style="padding:1rem; margin-bottom:1rem;">
+  {{ form.csrf_token }}
+  <div style="display:flex; gap:0.5rem; align-items:center;">
+    {{ form.q(size=40, placeholder="검색어를 입력하세요") }}
+    {{ form.submit(class="btn btn-primary", value="검색") }}
+  </div>
+</form>
+
+{# -------------------------------
+   ⚠️ 고의적 Reflected XSS 취약점:
+   아래에서 q를 {{ q|safe }} 로 출력함.
+   즉, <script>alert(1)</script> 같은 입력이 그대로 실행됨.
+   -------------------------------- #}
+{% if q is not none and q != "" %}
+  <h3>"{{ q|safe }}" 검색 결과</h3>
+  <ul>
+  {% for p in results %}
+    <li>
+      <a href="{{ url_for('board.detail', post_id=p.id) }}">{{ p.title }}</a>
+      <small class="text-muted"> (작성일: {{ p.created_at.strftime('%Y-%m-%d %H:%M') if p.created_at else '-' }})</small>
+    </li>
+  {% else %}
+    <li>검색 결과가 없습니다.</li>
+  {% endfor %}
+  </ul>
+
+  <hr>
+  <p style="color:#888">
+    이 페이지는 <strong>학습용</strong>으로 의도적으로 Reflected XSS가 존재합니다.
+  </p>
+{% endif %}
+{% endblock %}

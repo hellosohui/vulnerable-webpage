@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ '공지사항' if kind=='notice' else '자유게시판' }} 목록{% endblock %}
+{% block content %}
+<h2>{{ '공지사항' if kind=='notice' else '자유게시판' }}</h2>
+<ul>
+  {% for p in posts %}
+    <li>
+      <a href="{{ url_for('board.detail', post_id=p.id) }}">{{ p.title }}</a>
+      <small> · {{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    </li>
+  {% else %}
+    <li>글이 없습니다.</li>
+  {% endfor %}
+</ul>
+<div style="margin-top:12px;">
+  {% if pagination.has_prev %}
+    <a href="{{ url_for('board.list_posts', kind=kind, page=pagination.prev_num) }}">이전</a>
+  {% endif %}
+  <span> {{ pagination.page }} / {{ pagination.pages or 1 }} </span>
+  {% if pagination.has_next %}
+    <a href="{{ url_for('board.list_posts', kind=kind, page=pagination.next_num) }}">다음</a>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}회원가입 - {{ config['SITE_NAME'] }}{% endblock %}
+{% block content %}
+<h2>회원가입</h2>
+<form method="post" class="card" style="max-width:560px;">
+  {{ form.csrf_token }}
+
+  <label>{{ form.full_name.label }}</label>
+  {{ form.full_name(size=40, placeholder="홍길동") }}
+
+  <label>{{ form.birthdate.label }}</label>
+  {{ form.birthdate(size=40, placeholder="2001-09-01") }}
+
+  <label>{{ form.username.label }}</label>
+  {{ form.username(size=40, placeholder="아이디") }}
+
+  <label>{{ form.email.label }}</label>
+  {{ form.email(size=40, placeholder="you@example.com") }}
+
+  <label>{{ form.phone.label }}</label>
+  {{ form.phone(size=40, placeholder="010-1234-5678") }}
+
+  <label>{{ form.password.label }}</label>
+  {{ form.password(size=40, placeholder="비밀번호") }}
+
+  <label>{{ form.confirm.label }}</label>
+  {{ form.confirm(size=40, placeholder="비밀번호 확인") }}
+
+  {{ form.submit(class_="btn") }}
+</form>
+{% endblock %}
